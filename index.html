@@ -1,0 +1,91 @@
+<html>
+
+<head>
+    <title>Task Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <nav class="navigation-bar">
+        <div class="logo" id="logo">Task Manager</div>
+        <div class="search-tab">
+            <input type="text" id="search-task" class="search-task" placeholder="Search Task">
+        </div>
+        <div class="right-tab">
+            <button class="add-task" id="add-task">Add Task</button>
+            <button class="theme-toggle" id="theme-toggle">
+                <img src="Asset/sun.png" alt="" class="theme-light" id="theme-light" />
+                <img src="Asset/moon.png" alt="" class="theme-dark" id="theme-dark" />
+            </button>
+        </div>
+    </nav>
+    <div class="container">
+        <aside class="sidebar">
+            <button class="create-board" id="create-board">Create Board <img src="Asset/add.png" alt=""
+                    class="add-btn"></button>
+            <ul id="board-list">
+            </ul>
+            <button class="Delete-board" id="del-board">Delete Board</button>
+        </aside>
+        <main class="main-content" id="main-content">
+            <div class="empty-state" id="empty-state">
+                <h2>No board selected</h2>
+                <p>Create a board or select one to start managing tasks.</p>
+            </div>
+            <div class="task-grid" id="task-grid"></div>
+        </main>
+    </div>
+
+    <!-- Board Creation Modal -->
+    <div class="modal-overlay" id="board-modal-overlay">
+        <div class="modal">
+            <h2 class="modal-title">Create New Board</h2>
+            <input type="text" id="board-name-input" class="modal-input" placeholder="Board name...">
+            <div class="modal-actions">
+                <button class="btn-cancel" id="board-cancel">Cancel</button>
+                <button class="btn-confirm" id="board-confirm">Create</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Task Creation Modal -->
+    <div class="modal-overlay" id="task-modal-overlay">
+        <div class="modal">
+            <h2 class="modal-title" id="task-modal-title">Add New Task</h2>
+            <input type="text" id="task-title-input" class="modal-input" placeholder="Task title...">
+            <textarea id="task-desc-input" class="modal-input modal-textarea" placeholder="Description..."
+                rows="3"></textarea>
+            <div class="modal-row">
+                <div class="modal-field">
+                    <label>Priority</label>
+                    <select id="task-priority-input" class="modal-input">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+                <div class="modal-field">
+                    <label>Status</label>
+                    <select id="task-status-input" class="modal-input">
+                        <option value="To Do">To Do</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Done">Done</option>
+                        <option value="Cancelled">Cancelled</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-field">
+                <label>Due Date</label>
+                <input type="date" id="task-due-input" class="modal-input">
+            </div>
+            <div class="modal-actions">
+                <button class="btn-cancel" id="task-cancel">Cancel</button>
+                <button class="btn-confirm" id="task-confirm">Add Task</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
